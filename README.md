@@ -1,97 +1,224 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Smart Basket 🛒
 
-# Getting Started
+A modern React Native shopping application with barcode scanning capabilities, Google authentication, and seamless shopping cart management.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features ✨
 
-## Step 1: Start Metro
+- **User Authentication**
+  - Google Sign-In integration
+  - Email/Password authentication
+  - Secure session management
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- **Product Management**
+  - Browse product catalog
+  - Search and filter products
+  - Product details with images and pricing
+  - Real-time inventory updates
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **Barcode Scanning**
+  - Camera-based barcode scanning
+  - Product lookup by barcode
+  - Quick add to cart functionality
+  - Multiple barcode format support (EAN13, EAN8, Code128, etc.)
 
-```sh
-# Using npm
-npm start
+- **Shopping Cart**
+  - Add/remove items
+  - Quantity management
+  - Real-time price calculations
+  - Redux state management
 
-# OR using Yarn
-yarn start
-```
+- **Modern UI/UX**
+  - Clean, intuitive interface
+  - Responsive design
+  - Loading states and error handling
+  - Pull-to-refresh functionality
 
-## Step 2: Build and run your app
+## Tech Stack 🛠
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+- **React Native 0.81.4** - Cross-platform mobile framework
+- **Redux Toolkit** - State management
+- **React Navigation 7.x** - Navigation system
+- **Google Sign-In** - Authentication service
+- **React Native Camera** - Barcode scanning
+- **TypeScript** - Type safety
+- **Axios** - HTTP client
 
-### Android
+## 📋 Requirements
 
-```sh
-# Using npm
+- Node.js >= 20
+- React Native CLI
+- Android Studio with Android SDK
+- Java 11 or higher
+- Android device or emulator
+
+## 🚀 Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/monu2311/smartbasket.git
+   cd smartbasket
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Install Android dependencies**
+   ```bash
+   cd android
+   ./gradlew build
+   cd ..
+   ```
+
+4. **Configure Google Services**
+   - The app uses Google Client ID: `230240497694-hvh353esd2otp947notj122b9cqno66o.apps.googleusercontent.com`
+   - SHA1 Fingerprint: `41:CC:A6:93:A8:26:5B:C3:EB:22:C8:9B:17:EC:E9:33:9A:2F:6D:54`
+
+## 📱 Building the App
+
+### Debug Build
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+### Release APK
+```bash
+./build-apk.sh
 ```
 
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
+Or manually:
+```bash
+cd android
+./gradlew assembleRelease
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## 🔧 Configuration
 
-```sh
-# Using npm
-npm run ios
+### Keystore Details
+- **File**: `android/app/smartbasket-release-key.keystore`
+- **Alias**: `smartbasket-key-alias`
+- **Password**: `smartbasket123`
 
-# OR using Yarn
-yarn ios
+### API Configuration
+- **Endpoint**: `https://catalog-management-system-dev-872387259014.us-central1.run.app/cms/product/v2/filter/product`
+- **Method**: POST
+- **Store ID**: `RLC_83`
+
+## 📱 App Screens
+
+### 1. Login Screen
+- Google Sign-In authentication
+- App branding and welcome message
+
+### 2. Products List Screen
+- Grid layout showing available products
+- Add/remove items to cart
+- Pull-to-refresh functionality
+- Pagination support
+
+### 3. Barcode Scanner
+- Camera-based scanning
+- Supports multiple barcode formats (QR, EAN13, Code128, etc.)
+- Flash toggle
+- Automatic product search after scan
+
+### 4. Product Details Screen
+- Full product information
+- High-resolution images
+- Price and discount information
+- Add to cart functionality
+
+### 5. Cart Screen
+- List of added items
+- Quantity management
+- Total calculation
+- Checkout functionality
+
+## 🔐 Permissions
+
+The app requires the following Android permissions:
+- `CAMERA` - For barcode scanning
+- `INTERNET` - For API calls
+- `READ_EXTERNAL_STORAGE` - For image handling
+- `WRITE_EXTERNAL_STORAGE` - For image handling
+
+## 📦 Key Dependencies
+
+```json
+{
+  "@react-native-google-signin/google-signin": "^16.0.0",
+  "@react-navigation/native": "^7.1.17",
+  "@react-navigation/stack": "^7.4.8",
+  "@react-navigation/bottom-tabs": "^7.4.7",
+  "@reduxjs/toolkit": "^2.9.0",
+  "react-native-camera": "^4.2.1",
+  "react-native-permissions": "^4.1.5",
+  "react-native-vector-icons": "^10.3.0",
+  "react-redux": "^9.2.0"
+}
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 🏗 Project Structure
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```
+src/
+├── components/
+│   ├── GoogleAuth.js          # Google authentication component
+│   ├── BarcodeScanner.js      # Camera barcode scanner
+│   └── index.js               # Component exports
+├── screens/
+│   ├── LoginScreen.js         # Login with Google
+│   ├── ProductsListScreen.js  # Products grid view
+│   ├── ProductDetailsScreen.js # Product information
+│   └── CartScreen.js          # Shopping cart
+├── navigation/
+│   └── AppNavigator.js        # Navigation configuration
+└── store/
+    ├── store.js               # Redux store
+    └── cartSlice.js           # Cart state management
+```
 
-## Step 3: Modify your app
+## 🔄 State Management
 
-Now that you have successfully run the app, let's make changes!
+The app uses Redux Toolkit for state management with the following slices:
+- **Cart Slice**: Manages shopping cart items, quantities, and totals
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 🐛 Troubleshooting
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Build Issues
+- Ensure Android SDK is properly installed
+- Check Java version (should be 11 or higher)
+- Clear React Native cache: `npx react-native start --reset-cache`
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Camera Permissions
+- Grant camera permissions in Android settings
+- Ensure device has a working camera
 
-## Congratulations! :tada:
+### Google Sign-In Issues
+- Verify SHA1 fingerprint matches Google Console
+- Check internet connectivity
+- Ensure Google Play Services are updated
 
-You've successfully run and modified your React Native App. :partying_face:
+## 📄 License
 
-### Now what?
+This project is developed as part of a React Native assignment.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## 👥 Assignment Requirements Completed
 
-# Troubleshooting
+✅ **Login Screen** with Google Sign In
+✅ **Products Listing screen** with API integration
+✅ **Product Details Screen** with images and information
+✅ **Cart Screen** with Redux state management
+✅ **Barcode Scanner** with product search functionality
+✅ **React Native** with Redux for state management
+✅ **Android APK** generation ready
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 🚀 Quick Start
 
-# Learn More
+1. Install dependencies: `npm install`
+2. Start Metro: `npm start`
+3. Run on Android: `npm run android`
+4. Build APK: `./build-apk.sh`
 
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+The app will launch with Google Sign-In screen. After authentication, users can browse products, scan barcodes, and manage their shopping cart.

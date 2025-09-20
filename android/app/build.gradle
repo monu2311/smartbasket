@@ -1,6 +1,7 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+apply plugin: "com.google.gms.google-services"
 
 /**
  * This is the configuration block to customize your React Native Android app.
@@ -55,6 +56,12 @@ react {
 }
 
 /**
+ * Set this to true to create a separate APK for each architecture.
+ * This can reduce the file size of the APK for users by allowing them to download only the APK for their device.
+ */
+def enableSeparateBuildPerCPUArchitecture = false
+
+/**
  * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
  */
 def enableProguardInReleaseBuilds = false
@@ -84,6 +91,16 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        missingDimensionStrategy 'react-native-camera', 'mlkit'
+    }
+
+    splits {
+        abi {
+            reset()
+            enable enableSeparateBuildPerCPUArchitecture
+            universalApk false  // If true, also generate a universal APK
+            include "armeabi-v7a", "x86", "arm64-v8a", "x86_64"
+        }
     }
     signingConfigs {
         debug {
@@ -92,15 +109,19 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            storeFile file('smartbasket-release-key.keystore')
+            storePassword 'smartbasket123'
+            keyAlias 'smartbasket-key-alias'
+            keyPassword 'smartbasket123'
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
@@ -116,4 +137,15 @@ dependencies {
     } else {
         implementation jscFlavor
     }
+
+    // Lightweight Google Services (only what's needed)
+    implementation 'com.google.android.gms:play-services-auth:20.7.0'
+
+    // Lightweight barcode scanning (MLKit is included in react-native-camera)
+    // Removed heavy androidx.camera dependencies
+
+    implementation project(':react-native-vector-icons')
+    implementation project(':react-native-camera')
 }
+
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
